@@ -1,59 +1,56 @@
-# Porfolio
+# Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+Código de una versión del portfolio personal de **Alain Joel Tubun Torosina**, Full-Stack Developer junior (Angular, TypeScript, Go).
 
-## Development server
+**Web en producción:** https://atorosina.es
 
-To start a local development server, run:
+> **Nota:** la web que está publicada en https://atorosina.es es una versión más reciente que no corresponde a este repositorio. Este repo contiene una versión anterior hecha con Angular 20.
 
-```bash
-ng serve
-```
+*Source of an earlier version of my personal portfolio (Angular 20). The live site at https://atorosina.es is a newer version.*
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Qué contiene este repositorio
 
-## Code scaffolding
+- Angular 20 (CLI 20.3.5) con TypeScript 5.9
+- Tailwind CSS 4 y PrimeNG (tema Aura)
+- Internacionalización con `@ngx-translate` (ES/EN, ficheros en `src/assets/i18n/`)
+- Carga diferida de secciones con `@defer`
+- Dockerfile multi-etapa (build con Node 22 y servido con Nginx) y `nginx.conf` con gzip, caché de estáticos y fallback de SPA
+- `robots.txt` y `sitemap.xml`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Requisitos
 
-```bash
-ng generate component component-name
-```
+- Node.js 22 y npm
+- Docker (opcional)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Desarrollo
 
 ```bash
-ng build
+npm install
+npm start          # ng serve → http://localhost:4200/
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Build
 
 ```bash
-ng test
+npm run build      # build de producción en dist/porfolio/browser
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Con Docker
 
 ```bash
-ng e2e
+docker build -t portfolio .
+docker run --rm -p 8080:80 portfolio
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Después abre http://localhost:8080/.
 
-## Additional Resources
+## Tests
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm test           # Karma + Jasmine (ng test)
+```
+
+## Contacto
+
+- Web: https://atorosina.es
+- LinkedIn: https://www.linkedin.com/in/joelsitovs/
